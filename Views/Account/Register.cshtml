@@ -1,0 +1,124 @@
+﻿@{
+    ViewBag.Title = "Register";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container login-container">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="login-card">
+
+                <h2 class="text-center text-white mb-4">
+
+                    <i class="fa fa-user-plus"></i>
+
+                    Register
+
+                </h2>
+                @if (ViewBag.Message != null)
+                {
+                    <div class="alert alert-danger">
+                        @ViewBag.Message
+                    </div>
+                }
+
+                @using (Html.BeginForm("Register", "Account", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+
+
+                    <div class="form-group mb-3">
+                        <label>Full Name</label>
+
+                        <input type="text"
+                               name="FullName"
+                               class="form-control"
+                               placeholder="Enter Full Name"
+                               required />
+                    </div>
+
+                    <div class="form-group mb-3">
+
+                        <label>Email</label>
+
+                        <input type="email"
+                               name="Email"
+                               class="form-control"
+                               placeholder="Enter Email"
+                               required />
+
+                    </div>
+
+                    <div class="form-group mb-3">
+
+                        <label>Phone</label>
+
+                        <input type="text"
+                               name="Phone"
+                               class="form-control"
+                               placeholder="Enter Phone Number"
+                               required />
+
+                    </div>
+
+                    <div class="form-group mb-3">
+
+                        <label>Password</label>
+
+                        <input type="password"
+                               name="Password"
+                               class="form-control"
+                               placeholder="Create Password"
+                               required />
+
+                    </div>
+
+                    <div class="form-group mb-4">
+
+                        <label>Confirm Password</label>
+
+                        <input type="password"
+                               name="ConfirmPassword"
+                               class="form-control"
+                               placeholder="Confirm Password"
+                               required />
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-success w-100">
+
+                        Register
+
+                    </button>
+
+                    <div class="text-center mt-4">
+
+                        Already have an account?
+
+                        <a href="@Url.Action("Login","Account")">
+
+                            Login
+
+                        </a>
+
+                    </div>
+
+                }
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success">
+                        @TempData["Success"]
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

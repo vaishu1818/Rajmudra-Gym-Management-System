@@ -1,0 +1,1394 @@
+﻿/*=========================
+        HEADER
+==========================*/
+
+header {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    z-index: 999;
+    background-color: #000;
+    padding: 15px;
+}
+
+    header .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    header .class-image {
+        height: 50px;
+        width: 50px;
+    }
+
+    header .logo a {
+        font-size: 60px;
+        text-decoration: none;
+        color: #fff;
+        font-weight: 700;
+    }
+
+        header .logo a span {
+            color: #c11325;
+        }
+
+    header .nav {
+        position: fixed;
+        background: #c11325;
+        width: 280px;
+        top: 0;
+        right: 0;
+        height: 100%;
+        z-index: 999;
+        padding: 100px 0 15px;
+        transform: translateX(100%);
+        transition: .5s;
+    }
+
+        header .nav.open {
+            transform: translateX(0);
+        }
+
+        header .nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+            header .nav ul li {
+                display: block;
+            }
+
+                header .nav ul li a {
+                    display: block;
+                    position: relative;
+                    text-decoration: none;
+                    color: #fff;
+                    font-size: 30px;
+                    padding: 10px 30px;
+                }
+
+                    header .nav ul li a::before {
+                        content: "";
+                        position: absolute;
+                        left: 0;
+                        top: 0;
+                        width: 0;
+                        height: 100%;
+                        background: #000;
+                        opacity: .2;
+                        transition: .5s;
+                        z-index: -1;
+                    }
+
+                    header .nav ul li a:hover::before,
+                    header .nav ul li a.active::before {
+                        width: 100%;
+                    }
+
+    header .ham-burger {
+        display: inline-block;
+        position: relative;
+        z-index: 1000;
+    }
+
+        header .ham-burger span {
+            width: 30px;
+            height: 3px;
+            display: block;
+            background: #fff;
+            margin-bottom: 8px;
+            transition: .5s;
+        }
+
+            header .ham-burger span:nth-child(1) {
+                transform-origin: left top;
+            }
+
+            header .ham-burger span:nth-child(2) {
+                transform-origin: left bottom;
+            }
+
+        header .ham-burger.active span:nth-child(1) {
+            transform: rotate(45deg) translateY(-6px);
+        }
+
+        header .ham-burger.active span:nth-child(2) {
+            transform: rotate(-45deg) translateY(6px);
+        }
+
+.container {
+    max-width: 1170px;
+    margin: auto;
+}
+/*==================================================
+                    HOME SECTION
+==================================================*/
+
+.home {
+    height: 100vh;
+    background-image: url('../Images/ab2.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 15px;
+    display: flex;
+    position: relative;
+}
+
+    .home .container {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+
+    .home h1 {
+        color: #000000;
+        font-size: 60px;
+        font-weight: 550;
+        padding-left: 0;
+        text-transform: uppercase;
+        margin: -8px;
+    }
+
+        .home h1 span {
+            color: #c11325;
+        }
+
+    /*==========================
+        GO DOWN BUTTON
+===========================*/
+
+    .home .go-down {
+        position: absolute;
+        bottom: 50px;
+        left: 50%;
+        margin-left: -13px;
+        width: 26px;
+        height: 40px;
+        border: 1px solid #d48f8f;
+        display: block;
+        border-radius: 4px;
+        text-align: center;
+    }
+
+        .home .go-down .fa {
+            color: #ffffff;
+            animation: goDown 1s ease infinite;
+        }
+
+/*==========================
+      GO DOWN ANIMATION
+===========================*/
+
+@keyframes goDown {
+    0% {
+        transform: translateY(0);
+        opacity: .5;
+    }
+
+    100% {
+        transform: translateY(10px);
+        opacity: 1;
+    }
+}
+
+@-webkit-keyframes goDown {
+    0% {
+        -webkit-transform: translateY(0);
+        opacity: .5;
+    }
+
+    100% {
+        -webkit-transform: translateY(10px);
+        opacity: 1;
+    }
+}
+/*==================================================
+                ABOUT SECTION
+==================================================*/
+
+.about {
+    padding: 80px 0;
+    background-color: #ffffff;
+}
+
+    .about .content {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+        .about .content .box {
+            flex: 0 0 33.33%;
+            max-width: 33.33%;
+            padding: 15px;
+        }
+
+            .about .content .box .inner {
+                background: #222222;
+                transition: 0.5s;
+            }
+
+            .about .content .box:nth-child(2) .inner {
+                background: #c11325;
+            }
+
+            .about .content .box .inner:hover {
+                transform: translateY(-8px);
+            }
+
+            .about .content .box .inner .img {
+                overflow: hidden;
+            }
+
+                .about .content .box .inner .img img {
+                    width: 100%;
+                    display: block;
+                    transition: 0.5s;
+                }
+
+            .about .content .box .inner:hover .img img {
+                transform: scale(1.05);
+            }
+
+            .about .content .box .inner .text {
+                padding: 30px;
+            }
+
+                .about .content .box .inner .text h4 {
+                    font-size: 20px;
+                    font-weight: 500;
+                    color: #ffffff;
+                    text-align: center;
+                    text-transform: capitalize;
+                    margin: 0;
+                    padding-bottom: 15px;
+                }
+
+                .about .content .box .inner .text p {
+                    font-size: 15px;
+                    line-height: 24px;
+                    color: #ffffff;
+                    text-align: center;
+                    font-family: 'Open Sans',sans-serif;
+                    margin: 0;
+                }
+/*==================================================
+                SERVICES SECTION
+==================================================*/
+
+.service {
+    padding: 80px 0;
+    background-color: #111010;
+}
+
+    .service .content {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+        .service .content .box {
+            flex: 0 0 50%;
+            max-width: 50%;
+            padding: 15px;
+        }
+
+        /*==========================
+        TEXT AREA
+===========================*/
+
+        .service .content .text h2 {
+            font-size: 30px;
+            font-weight: 500;
+            color: #ffffff;
+            padding: 0 0 20px;
+        }
+
+        .service .content .text p {
+            font-size: 15px;
+            line-height: 20px;
+            color: #ffffff;
+            margin: 0;
+            padding: 0 0 20px;
+            font-family: 'Open Sans',sans-serif;
+        }
+
+        /*==========================
+        BUTTON
+===========================*/
+
+        .service .content .text .btn {
+            display: inline-block;
+            padding: 8px 30px;
+            background: #5fd85f;
+            color: #ffffff;
+            text-decoration: none;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: .5s;
+        }
+
+            .service .content .text .btn:hover {
+                background: transparent;
+                border-color: #ffffff;
+                color: #ffffff;
+            }
+
+        /*==========================
+        ACCORDION
+===========================*/
+
+        .service .content .accordian-container {
+            margin-bottom: 5px;
+        }
+
+            .service .content .accordian-container .head {
+                position: relative;
+                background: rgba(0,0,0,.2);
+                padding: 12px 15px;
+                cursor: pointer;
+                transition: .4s;
+            }
+
+            .service .content .accordian-container.active .head {
+                background: #800101;
+            }
+
+            .service .content .accordian-container .head h4 {
+                font-size: 20px;
+                font-weight: 500;
+                color: #ffffff;
+                margin: 0;
+                text-transform: capitalize;
+            }
+
+            .service .content .accordian-container .head .fa {
+                position: absolute;
+                right: 15px;
+                top: 12px;
+                width: 30px;
+                height: 30px;
+                line-height: 30px;
+                text-align: center;
+                color: #ffffff;
+                border-radius: 50%;
+            }
+
+            /*==========================
+        ACCORDION BODY
+===========================*/
+
+            .service .content .accordian-container .body {
+                display: none;
+                padding: 15px;
+                background: #ada5a5;
+                border-top: 1px solid #40b7c9;
+            }
+
+            .service .content .accordian-container:nth-child(1) .body {
+                display: block;
+            }
+
+            .service .content .accordian-container .body p {
+                font-size: 15px;
+                line-height: 20px;
+                color: #ffffff;
+                margin: 0;
+                font-family: 'Open Sans',sans-serif;
+            }
+
+            /*==========================
+      HOVER EFFECT
+===========================*/
+
+            .service .content .accordian-container:hover .head {
+                background: #a30d0d;
+                transition: .4s;
+            }
+
+/*==================================================
+                CLASSES SECTION
+==================================================*/
+
+.classes {
+    padding: 80px 0 50px;
+    background-color: #ffffff;
+}
+
+    .classes .content {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+        .classes .content .box {
+            flex: 0 0 50%;
+            max-width: 50%;
+            padding: 15px;
+        }
+
+        /*==========================
+        IMAGE
+===========================*/
+
+        .classes .content .img img {
+            width: 100%;
+            display: block;
+            transform: rotateY(180deg);
+        }
+
+        /*==========================
+        TEXT
+===========================*/
+
+        .classes .content .text h2 {
+            font-size: 30px;
+            font-weight: 500;
+            color: #000000;
+            padding: 0 0 20px;
+        }
+
+        .classes .content .text p {
+            font-size: 15px;
+            line-height: 20px;
+            color: #000000;
+            margin: 0;
+            padding: 0 0 30px;
+            font-family: 'Open Sans',sans-serif;
+        }
+
+        /*==========================
+        CLASS ITEMS
+===========================*/
+
+        .classes .content .class-items .item {
+            display: flex;
+            margin-bottom: 30px;
+        }
+
+            .classes .content .class-items .item:nth-child(1) {
+                background: #c11325;
+            }
+
+            .classes .content .class-items .item:nth-child(2) {
+                background: #c11325;
+            }
+
+            .classes .content .class-items .item .item-text,
+            .classes .content .class-items .item .item-img {
+                flex: 0 0 50%;
+                max-width: 50%;
+                position: relative;
+            }
+
+            .classes .content .class-items .item .item-text {
+                padding: 15px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+
+            .classes .content .class-items .item .item-img img {
+                width: 100%;
+                display: block;
+            }
+
+            /*==========================
+        PRICE TAG
+===========================*/
+
+            .classes .content .class-items .item .item-img .price {
+                position: absolute;
+                height: 50px;
+                width: 60px;
+                line-height: 50px;
+                text-align: center;
+                font-size: 20px;
+                font-weight: 500;
+                color: #ffffff;
+            }
+
+            .classes .content .class-items .item:nth-child(1) .item-img .price {
+                left: 0;
+                top: 0;
+                background: #c11325;
+            }
+
+            .classes .content .class-items .item:nth-child(2) .item-img .price {
+                right: 0;
+                top: 0;
+                background: #a11f1f;
+            }
+
+            /*==========================
+        CLASS TEXT
+===========================*/
+
+            .classes .content .class-items .item .item-text h4 {
+                font-size: 20px;
+                font-weight: 500;
+                color: #100000;
+                text-transform: capitalize;
+                margin: 0;
+                padding-bottom: 15px;
+                text-align: left;
+            }
+
+            .classes .content .class-items .item .item-text p {
+                font-size: 15px;
+                line-height: 20px;
+                color: #ffffff;
+                margin: 0;
+                padding: 0 0 20px;
+                text-align: left;
+                font-family: 'Open Sans',sans-serif;
+            }
+
+            .classes .content .class-items .item .item-text a {
+                display: inline-block;
+                text-decoration: none;
+                font-size: 16px;
+                color: #0f0000;
+                transition: .3s;
+            }
+
+                .classes .content .class-items .item .item-text a:hover {
+                    color: #ffffff;
+                }
+
+        /*==========================
+        HOVER EFFECT
+===========================*/
+
+        .classes .content .class-items .item {
+            transition: .4s;
+        }
+
+            .classes .content .class-items .item:hover {
+                transform: translateY(-5px);
+            }
+
+/*==================================================
+                START TODAY SECTION
+==================================================*/
+
+.start-today {
+    background-color: #222222;
+    padding: 0;
+}
+
+    .start-today .content {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+        .start-today .content .box {
+            flex: 0 0 50%;
+            max-width: 50%;
+            padding: 0 15px;
+        }
+
+        /*==========================
+            IMAGE
+===========================*/
+
+        .start-today .content .img img {
+            width: 100%;
+            display: block;
+        }
+
+        /*==========================
+            TEXT
+===========================*/
+
+        .start-today .content .text h2 {
+            font-size: 30px;
+            font-weight: 500;
+            color: #ffffff;
+            padding: 0 0 20px;
+        }
+
+        .start-today .content .text p {
+            font-size: 15px;
+            line-height: 20px;
+            color: #ffffff;
+            margin: 0;
+            padding: 0 0 20px;
+            font-family: 'Open Sans',sans-serif;
+        }
+
+        /*==========================
+            BUTTON
+===========================*/
+
+        .start-today .content .text .btn {
+            display: inline-block;
+            padding: 8px 30px;
+            background: #5fd85f;
+            color: #ffffff;
+            text-decoration: none;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all .5s ease;
+        }
+
+            .start-today .content .text .btn:hover {
+                background: transparent;
+                color: #ffffff;
+                border-color: #ffffff;
+            }
+
+        /*==========================
+        HOVER EFFECT
+===========================*/
+
+        .start-today .content .img {
+            overflow: hidden;
+        }
+
+            .start-today .content .img img {
+                transition: transform .5s ease;
+            }
+
+            .start-today .content .img:hover img {
+                transform: scale(1.05);
+            }
+
+        .start-today .content .text {
+            animation-duration: 1s;
+        }
+
+/*==================================================
+                SCHEDULE SECTION
+==================================================*/
+
+.schedule {
+    padding: 40px 0;
+    background-color: #ffffff;
+}
+
+    .schedule .content {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+        .schedule .content .box {
+            flex: 0 0 50%;
+            max-width: 50%;
+            padding: 15px;
+        }
+
+        /*==========================
+            TEXT
+===========================*/
+
+        .schedule .content .text h2 {
+            font-size: 30px;
+            font-weight: 500;
+            color: #000000;
+            padding: 0 0 20px;
+        }
+
+        .schedule .content .text p {
+            font-size: 20px;
+            line-height: 28px;
+            color: #222222;
+            margin: 0;
+            padding: 0 0 20px;
+            font-family: 'Open Sans',sans-serif;
+        }
+
+        /*==========================
+            IMAGE
+===========================*/
+
+        .schedule .content .text img {
+            width: 80%;
+            display: block;
+            transform: rotateY(180deg);
+            transition: transform .5s ease;
+        }
+
+            .schedule .content .text img:hover {
+                transform: rotateY(180deg) scale(1.03);
+            }
+
+        /*==========================
+        SCHEDULE TABLE
+===========================*/
+
+        .schedule .content .timing .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            .schedule .content .timing .table td {
+                border: 1px solid #dfdfdf;
+                padding: 12px;
+                font-size: 18px;
+                text-align: center;
+                color: #222222;
+                transition: .3s;
+            }
+
+                .schedule .content .timing .table td strong {
+                    color: #c11325;
+                }
+
+            /*==========================
+        DAY COLUMN
+===========================*/
+
+            .schedule .content .timing .table tr td.day {
+                color: #ffffff;
+                border-color: transparent;
+                font-weight: 500;
+            }
+
+            .schedule .content .timing .table tr:nth-child(odd) td.day {
+                background: #444444;
+            }
+
+            .schedule .content .timing .table tr:nth-child(even) td.day {
+                background: #222222;
+            }
+
+            /*==========================
+        ROW HOVER
+===========================*/
+
+            .schedule .content .timing .table tr:hover td {
+                background: #f5f5f5;
+            }
+
+                .schedule .content .timing .table tr:hover td.day {
+                    background: #c11325;
+                    color: #ffffff;
+                }
+
+/*==================================================
+                    GALLERY SECTION
+==================================================*/
+
+.gallery {
+    padding: 80px 0;
+    background-color: #ffffff;
+}
+
+    .gallery .container {
+        max-width: 1170px;
+        margin: auto;
+    }
+
+    .gallery h2 {
+        font-size: 30px;
+        font-weight: 500;
+        color: #000000;
+        text-align: center;
+        padding: 0 0 20px;
+        text-transform: uppercase;
+    }
+
+    .gallery .content {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+        .gallery .content .box {
+            flex: 0 0 50%;
+            max-width: 50%;
+            overflow: hidden;
+            position: relative;
+        }
+
+            /*==========================
+        GALLERY IMAGE
+===========================*/
+
+            .gallery .content .box img {
+                width: 100%;
+                display: block;
+                filter: grayscale(100%);
+                transition: all .5s ease;
+            }
+
+            /*==========================
+        IMAGE HOVER
+===========================*/
+
+            .gallery .content .box:hover img {
+                filter: grayscale(0%);
+                transform: scale(1.08);
+            }
+
+            /*==========================
+        OPTIONAL OVERLAY
+===========================*/
+
+            .gallery .content .box::before {
+                content: "";
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(193,19,37,0);
+                transition: all .5s ease;
+            }
+
+            .gallery .content .box:hover::before {
+                background: rgba(193,19,37,.15);
+            }
+
+        /*==========================
+        IMAGE SPACING
+===========================*/
+
+        .gallery .content .box {
+            padding: 2px;
+        }
+
+/*==================================================
+                PRICE PACKAGE SECTION
+==================================================*/
+
+.price-package {
+    padding: 80px 0;
+    background-color: #ffffff;
+}
+
+    .price-package .container {
+        max-width: 1170px;
+        margin: auto;
+    }
+
+    .price-package h2 {
+        font-size: 30px;
+        font-weight: 500;
+        color: #000000;
+        text-align: center;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+    }
+
+    .price-package .title-p {
+        font-size: 15px;
+        line-height: 25px;
+        color: #222222;
+        text-align: center;
+        padding: 0 20% 50px;
+        font-family: 'Open Sans',sans-serif;
+    }
+
+    /*====================================
+        PRICE CARD LAYOUT
+=====================================*/
+
+    .price-package .content {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+        .price-package .content .box {
+            flex: 0 0 33.33%;
+            max-width: 33.33%;
+            padding: 15px;
+        }
+
+            .price-package .content .box .inner {
+                background: #f0f0f0;
+                transition: all .4s ease;
+                overflow: hidden;
+            }
+
+                .price-package .content .box .inner:hover {
+                    transform: translateY(-10px);
+                    box-shadow: 0 15px 30px rgba(0,0,0,.25);
+                }
+
+                /*====================================
+            PRICE TAG
+=====================================*/
+
+                .price-package .content .box .inner .price-tag {
+                    background: #c11325;
+                    color: #ffffff;
+                    padding: 15px;
+                    font-size: 22px;
+                    font-weight: 700;
+                    text-align: center;
+                }
+
+                /*====================================
+            PACKAGE IMAGE
+=====================================*/
+
+                .price-package .content .box .inner .img {
+                    overflow: hidden;
+                }
+
+                    .price-package .content .box .inner .img img {
+                        width: 100%;
+                        display: block;
+                        transition: transform .5s ease;
+                    }
+
+                .price-package .content .box .inner:hover .img img {
+                    transform: scale(1.05);
+                }
+
+                /*====================================
+            PACKAGE DETAILS
+=====================================*/
+
+                .price-package .content .box .inner .text {
+                    padding: 30px 20px;
+                    text-align: center;
+                }
+
+                    .price-package .content .box .inner .text h3 {
+                        font-size: 24px;
+                        color: #222222;
+                        font-weight: 700;
+                        margin-bottom: 20px;
+                    }
+
+                    .price-package .content .box .inner .text p {
+                        font-size: 15px;
+                        line-height: 25px;
+                        color: #222222;
+                        margin-bottom: 10px;
+                        font-family: 'Open Sans',sans-serif;
+                    }
+
+                    /*====================================
+            BUTTON
+=====================================*/
+
+                    .price-package .content .box .inner .text .btn {
+                        display: inline-block;
+                        padding: 10px 35px;
+                        margin-top: 15px;
+                        background: #c11325;
+                        color: #ffffff;
+                        text-decoration: none;
+                        border: 2px solid transparent;
+                        transition: all .4s ease;
+                        cursor: pointer;
+                    }
+
+                        .price-package .content .box .inner .text .btn:hover {
+                            background: transparent;
+                            color: #222222;
+                            border-color: #222222;
+                        }
+
+/*==================================================
+                CONTACT SECTION
+==================================================*/
+
+.contact {
+    padding: 80px 0;
+    background-color: #222222;
+}
+
+    .contact .container {
+        max-width: 1170px;
+        margin: auto;
+    }
+
+    .contact .content {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+        .contact .content .box {
+            flex: 0 0 50%;
+            max-width: 50%;
+            padding: 15px;
+        }
+
+        /*==================================
+        CONTACT FORM
+===================================*/
+
+        .contact .content .form input,
+        .contact .content .form textarea {
+            width: 100%;
+            height: 45px;
+            padding: 10px 15px;
+            margin-bottom: 25px;
+            background: transparent;
+            border: 1px solid #ffffff;
+            color: #ffffff;
+            font-size: 15px;
+            font-family: 'Open Sans',sans-serif;
+            transition: all .3s ease;
+        }
+
+        .contact .content .form textarea {
+            height: 120px;
+            resize: none;
+        }
+
+            .contact .content .form input:focus,
+            .contact .content .form textarea:focus {
+                outline: none;
+                border-color: #c11325;
+                box-shadow: 0 0 10px rgba(193,19,37,.35);
+            }
+
+            .contact .content .form input::placeholder,
+            .contact .content .form textarea::placeholder {
+                color: #dddddd;
+            }
+
+        /*==================================
+        BUTTON
+===================================*/
+
+        .contact .content .form button {
+            display: inline-block;
+            padding: 12px 40px;
+            border: 2px solid transparent;
+            background: #c11325;
+            color: #ffffff;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all .4s ease;
+        }
+
+            .contact .content .form button:hover {
+                background: transparent;
+                border-color: #ffffff;
+                color: #ffffff;
+            }
+
+        /*==================================
+        CONTACT TEXT
+===================================*/
+
+        .contact .content .text h2 {
+            font-size: 30px;
+            font-weight: 600;
+            color: #c11325;
+            margin-bottom: 20px;
+        }
+
+        .contact .content .text p {
+            font-size: 15px;
+            line-height: 25px;
+            color: #ffffff;
+            margin-bottom: 30px;
+            font-family: 'Open Sans',sans-serif;
+        }
+
+        /*==================================
+        CONTACT INFO
+===================================*/
+
+        .contact .content .text .info {
+            margin-bottom: 25px;
+        }
+
+            .contact .content .text .info ul {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+
+            .contact .content .text .info li {
+                position: relative;
+                padding-left: 40px;
+                margin-bottom: 18px;
+                color: #ffffff;
+                font-size: 15px;
+                letter-spacing: 1px;
+                font-family: 'Open Sans',sans-serif;
+            }
+
+                .contact .content .text .info li span {
+                    position: absolute;
+                    left: 0;
+                    top: 0;
+                    font-size: 20px;
+                    color: #c11325;
+                }
+
+        /*==================================
+        SOCIAL ICONS
+===================================*/
+
+        .contact .content .text .social {
+            margin-top: 30px;
+        }
+
+            .contact .content .text .social a {
+                display: inline-flex;
+                justify-content: center;
+                align-items: center;
+                width: 45px;
+                height: 45px;
+                margin-right: 10px;
+                text-decoration: none;
+                background: #1d55af;
+                color: #ffffff;
+                border: 2px solid transparent;
+                transition: all .4s ease;
+            }
+
+                .contact .content .text .social a:hover {
+                    background: transparent;
+                    border-color: #ffffff;
+                    transform: translateY(-5px);
+                }
+
+                .contact .content .text .social a span {
+                    font-size: 20px;
+                }
+
+        /*==================================
+        COPYRIGHT
+===================================*/
+
+        .contact .content .text .copy {
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid #444444;
+            color: #c5c5c5;
+            font-size: 15px;
+            font-family: 'Open Sans',sans-serif;
+        }
+
+    /*==================================
+        GOOGLE MAP (OPTIONAL)
+===================================*/
+
+    .contact iframe {
+        width: 100%;
+        height: 300px;
+        border: 0;
+        margin-top: 30px;
+        border-radius: 5px;
+    }
+/*==================================================
+            RESPONSIVE MEDIA QUERIES
+==================================================*/
+
+/*==========================================
+            Large Tablets (991px)
+==========================================*/
+
+@media (max-width:991px) {
+
+    .home {
+        background-position: center;
+    }
+
+    .classes .content {
+        flex-wrap: wrap;
+    }
+
+        .classes .content .box {
+            flex: 0 0 100%;
+            max-width: 100%;
+        }
+
+        .classes .content .img {
+            display: none;
+        }
+
+    .start-today .content .box {
+        padding: 15px;
+    }
+
+    .schedule .content {
+        flex-wrap: wrap;
+    }
+
+        .schedule .content .box {
+            flex: 0 0 100%;
+            max-width: 100%;
+        }
+
+    .price-package .content {
+        flex-wrap: wrap;
+    }
+
+        .price-package .content .box {
+            flex: 0 0 50%;
+            max-width: 50%;
+        }
+
+    .gallery .content .box {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+}
+
+
+/*==========================================
+            Tablets (767px)
+==========================================*/
+
+@media (max-width:767px) {
+
+    header {
+        padding: 12px 15px;
+    }
+
+        header .logo a {
+            font-size: 40px;
+        }
+
+        header .nav {
+            width: 250px;
+        }
+
+    .home {
+        text-align: center;
+    }
+
+        .home h1 {
+            font-size: 40px;
+            margin-top: 50px;
+        }
+
+    .about .content,
+    .service .content,
+    .classes .content,
+    .schedule .content,
+    .start-today .content,
+    .gallery .content,
+    .price-package .content,
+    .contact .content {
+        flex-wrap: wrap;
+    }
+
+        .about .content .box,
+        .service .content .box,
+        .schedule .content .box,
+        .start-today .content .box,
+        .gallery .content .box,
+        .price-package .content .box,
+        .contact .content .box {
+            flex: 0 0 100%;
+            max-width: 100%;
+        }
+
+        .classes .content .box {
+            flex: 0 0 100%;
+            max-width: 100%;
+        }
+
+        .classes .content .class-items .item {
+            flex-wrap: wrap;
+        }
+
+            .classes .content .class-items .item .item-text,
+            .classes .content .class-items .item .item-img {
+                flex: 0 0 100%;
+                max-width: 100%;
+            }
+
+        .schedule .content .text img {
+            width: 100%;
+        }
+
+    .price-package .title-p {
+        padding: 0 10% 40px;
+    }
+
+    .contact .content .text {
+        margin-top: 20px;
+    }
+}
+
+
+/*==========================================
+            Mobile (550px)
+==========================================*/
+
+@media (max-width:550px) {
+
+    header .logo a {
+        font-size: 30px;
+    }
+
+    .home {
+        height: auto;
+        min-height: 100vh;
+        padding-top: 120px;
+        padding-bottom: 80px;
+    }
+
+        .home h1 {
+            font-size: 30px;
+            line-height: 45px;
+            text-align: center;
+        }
+
+        .home .go-down {
+            bottom: 20px;
+        }
+
+    .about {
+        padding: 50px 0;
+    }
+
+    .service {
+        padding: 50px 0;
+    }
+
+    .classes {
+        padding: 50px 0;
+    }
+
+    .gallery {
+        padding: 50px 0;
+    }
+
+    .price-package {
+        padding: 50px 0;
+    }
+
+    .contact {
+        padding: 50px 0;
+    }
+
+        .price-package h2,
+        .gallery h2,
+        .contact .content .text h2,
+        .service .content .text h2,
+        .classes .content .text h2,
+        .schedule .content .text h2,
+        .start-today .content .text h2 {
+            font-size: 26px;
+        }
+
+    .price-package .content .box {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .gallery .content .box {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .contact .content .form button {
+        width: 100%;
+    }
+
+    .contact .content .text .social a {
+        width: 40px;
+        height: 40px;
+    }
+
+    .schedule .content .timing .table td {
+        font-size: 14px;
+        padding: 8px;
+    }
+}

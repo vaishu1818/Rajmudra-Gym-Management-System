@@ -1,0 +1,955 @@
+﻿@{
+    ViewBag.Title = "Home";
+}
+
+<!-- ================= HEADER ================= -->
+
+<header>
+    <div class="container">
+
+        <div class="logo">
+            <img src="~/Images/logom.jpeg" alt="Logo" height="55" />
+            <a href="@Url.Action("Index","Home")">
+                RAJMUDRA <span>Gym</span>
+            </a>
+        </div>
+
+        <a href="javascript:void(0)" class="ham-burger">
+            <span></span>
+            <span></span>
+        </a>
+
+        <div class="nav">
+            <ul>
+
+                <li><a href="#home">Home</a></li>
+
+                <li><a href="#about">About</a></li>
+
+                <li><a href="#service">Services</a></li>
+
+                <li><a href="#classes">Classes</a></li>
+
+                <li><a href="#schedule">Schedule</a></li>
+
+                <li><a href="#price">Price</a></li>
+
+                <li><a href="#contact">Contact</a></li>
+
+                <li>
+                    <a href="@Url.Action("Login","Account")">
+                        Login
+                    </a>
+                </li>
+
+                <li>
+                    <a href="@Url.Action("Register","Account")">
+                        Sign Up
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+
+    </div>
+</header>
+
+<!-- ================= HOME ================= -->
+
+<section class="home wow flash" id="home">
+
+    <div class="container">
+
+        <h1 class="wow slideInLeft"
+            data-wow-delay="1s">
+
+            It's <span>Gym</span> Time.
+            Let's Go
+
+        </h1>
+
+        <h1 class="wow slideInRight"
+            data-wow-delay="1s">
+
+            We Are Ready To
+            <span>Fit You</span>
+
+        </h1>
+
+    </div>
+
+    <a href="#about" class="go-down">
+
+        <i class="fa fa-angle-down"
+           aria-hidden="true"></i>
+
+    </a>
+
+</section>
+
+<!-- ================= ABOUT ================= -->
+
+<section class="about" id="about">
+
+    <div class="container">
+
+        <div class="content">
+
+            <!-- Consultation -->
+
+            <div class="box wow bounceInUp">
+
+                <div class="inner">
+
+                    <div class="img">
+
+                        <img src="~/Images/new1.jpg"
+                             alt="Consultation" />
+
+                    </div>
+
+                    <div class="text">
+
+                        <h4>Consultation</h4>
+
+                        <p>
+
+                            1. Fitness Assessment:
+                            Body Fat,
+                            BMI,
+                            Weight,
+                            Flexibility.
+
+                            <br /><br />
+
+                            2. Goal Discussion:
+                            Weight Loss,
+                            Muscle Gain,
+                            Strength.
+
+                            <br /><br />
+
+                            3. Workout Planning
+
+                            <br /><br />
+
+                            4. Nutrition Guidance
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Best Training -->
+
+            <div class="box wow bounceInUp"
+                 data-wow-delay="0.2s">
+
+                <div class="inner">
+
+                    <div class="img">
+
+                        <img src="~/Images/sa1.jpeg"
+                             alt="Training" />
+
+                    </div>
+
+                    <div class="text">
+
+                        <h4>Best Training</h4>
+
+                        <p>
+
+                            HIIT
+
+                            <br /><br />
+
+                            Muscle Building
+
+                            <br /><br />
+
+                            Power Lifting
+
+                            <br /><br />
+
+                            Yoga
+
+                            <br /><br />
+
+                            Zumba
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Build Body -->
+
+            <div class="box wow bounceInUp"
+                 data-wow-delay="0.4s">
+
+                <div class="inner">
+
+                    <div class="img">
+
+                        <img src="~/Images/ws1.jpeg"
+                             alt="Body Building" />
+
+                    </div>
+
+                    <div class="text">
+
+                        <h4>Build Perfect Body</h4>
+
+                        <p>
+
+                            5-Day Workout Plan
+
+                            <br /><br />
+
+                            Daily Stretching
+
+                            <br /><br />
+
+                            Core Training
+
+                            <br /><br />
+
+                            High Protein Diet
+
+                            <br /><br />
+
+                            Hydration
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ================= SERVICES ================= -->
+
+<section class="service" id="service">
+
+    <div class="container">
+
+        <div class="content">
+
+            <div class="text box wow slideInLeft">
+
+                <h2>Services</h2>
+                <p>
+                    Top Fitness Services (Short):
+
+                    Gym: Personal training, group classes, machines, steam
+
+                    Online: Custom plans, virtual coaching, fitness apps
+
+                    Extras: Diet consults, physiotherapy, progress tracking
+                </p>
+
+                <a href="@Url.Action("Register","Account")"
+                   class="btn">
+                    Start Now
+                </a>
+
+            </div>
+
+            <div class="accordian box wow slideInRight">
+
+                <div class="accordian-container active">
+
+                    <div class="head">
+                        <h4>Cardiovascular Equipment</h4>
+                        <span class="fa fa-angle-down"></span>
+                    </div>
+                    <div class="body">
+                        <p>
+                            Top Cardiovascular Equipment:
+
+                            Treadmill: For walking, jogging, running
+
+                            Elliptical Trainer: Low-impact full-body cardio
+
+                            Stationary Bike: Great for legs and endurance
+
+                            Rowing Machine: Full-body cardio and strength
+
+                            Stair Climber: Burns calories, targets legs/glutes
+
+                            Spin Bike: High-intensity interval training (HIIT)
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="accordian-container">
+
+                    <div class="head">
+
+                        <h4>Strength Training Equipment</h4>
+                        <span class="fa fa-angle-up"></span>
+                    </div>
+                    <div class="body">
+                        <p>
+                            Top Strength Training Equipment:
+
+                            Dumbbells & Barbells: Versatile for full-body workouts
+
+                            Weight Plates & Benches: Essential for presses and lifts
+
+                            Power Rack/Squat Rack: Safe for squats, bench, and overhead lifts
+
+                            Cable Machine: Adjustable resistance for many exercises
+
+                            Kettlebells: Great for functional and dynamic strength
+
+                            Resistance Bands: Portable and joint-friendly
+
+                            Leg Press & Smith Machine: Target lower body safely
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="accordian-container">
+
+                    <div class="head">
+
+                        <h4>Group Fitness Class</h4>
+                        <span class="fa fa-angle-up"></span>
+                    </div>
+                    <div class="body">
+                        <p>
+                            Popular Group Fitness Classes:
+
+                            Zumba: Dance-based cardio, fun and energetic
+
+                            HIIT: High-intensity intervals for fat burn and endurance
+
+                            Yoga: Flexibility, balance, and mental wellness
+
+                            Pilates: Core strength and posture improvement
+
+                            Spin Class: Intense cycling for stamina and leg strength
+
+                            CrossFit: Strength + cardio in a competitive setting
+
+                            Body Pump: Barbell-based full-body workout
+                        </p>
+                    </div>
+                </div>
+
+    <div class="accordian-container">
+        <div class="head">
+            <h4>Other Services</h4>
+            <span class="fa fa-angle-up"></span>
+        </div>
+        <div class="body">
+            <p>
+                Personal Coaching (1-on-1 tailored guidance)
+
+                Nutrition Planning & Counseling
+
+                Massage & Recovery Therapy
+
+                Physical Therapy & Injury Rehab
+
+                Fitness Assessments & Progress Tracking
+
+                Wellness Workshops (mindfulness, stress management)
+
+                Supplement Guidance
+
+                Kids & Senior Fitness Programs
+            </p>
+        </div>
+    </div>
+    </div>
+    </div>
+    </div>
+
+</section>
+
+<!-- ================= CLASSES ================= -->
+
+<section class="classes" id="classes">
+
+    <div class="container">
+
+        <div class="content">
+
+            <div class="box img wow slideInLeft">
+
+                <img src="~/Images/ps.jpg" alt="Classes" />
+
+            </div>
+
+            <div class="box text wow slideInRight">
+
+                <h2>Our Classes</h2>
+
+                <div class="class-items">
+
+                    <div class="item wow bounceInUp">
+
+                        <div class="item-img">
+
+                            <img src="~/Images/ab1.jpg" alt="HIIT" />
+
+                            <div class="price">1</div>
+
+                        </div>
+
+                        <div class="item-text">
+                            <h4>HIIT Training</h4>
+                            <p>
+                                HIIT (High-Intensity Interval Training):
+                                Short bursts of intense exercise followed by rest.
+                                Benefits: Burns fat fast, boosts stamina, saves time.
+                                Duration: 20–30 mins
+                                Goal: Fat loss, endurance, full-body fitness.
+                            </p>
+                            <a href="https://en.wikipedia.org/wiki/High-intensity_interval_training#:~:text=High%2Dintensity%20interval%20training%20(HIIT,the%20exclusion%20of%20aerobic%20pathways).">Get Details</a>
+                        </div>
+                    </div>
+
+                    <div class="item wow bounceInUp">
+
+                        <div class="item wow bounceInUp">
+                            <div class="item-text">
+                                <h4>Yoga and Zumba  Training</h4>
+                                <p>
+                                    Calisthenics:
+                                    Bodyweight training for strength, control, and flexibility.
+                                    Exercises: Push-ups, pull-ups, squats, dips, planks
+                                    Benefits: Builds lean muscle, improves mobility, no equipment needed.
+                                </p>
+                                <a href="https://en.wikipedia.org/wiki/Zumba">Get Details</a>
+                            </div>
+
+                            <div class="item-img">
+
+                                <img src="~/Images/ab3.jpg" alt="Yoga" />
+
+                                <div class="price">2</div>
+
+                            </div>
+
+                        </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= START TODAY ================= -->
+
+<section class="start-today">
+
+    <div class="container">
+
+        <div class="content">
+
+            <div class="box text wow slideInLeft">
+
+                <h2>Start Your Training Today</h2>
+
+                <p>
+
+                    Join Rajmudra Gym and achieve your dream physique with experienced trainers, modern equipment and customized workout plans.
+
+                </p>
+
+                <a href="@Url.Action("Register","Account")"
+                   class="btn">
+
+                    Start Now
+
+                </a>
+
+            </div>
+
+            <div class="box img wow slideInRight">
+
+                <img src="~/Images/about3.jpeg"
+                     alt="Training" />
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= SCHEDULE ================= -->
+
+<section class="schedule" id="schedule">
+
+    <div class="container">
+
+        <div class="content">
+
+            <div class="box text wow slideInLeft">
+
+                <h2>Class Schedule</h2>
+
+                <p>
+
+                    Weekly Workout Schedule
+
+                </p>
+
+                <img src="~/Images/ss2.jpg"
+                     alt="Schedule" />
+
+            </div>
+
+            <div class="box timing wow slideInRight">
+
+                <table class="table">
+
+                    <tbody>
+
+                        <tr>
+
+                            <td class="day">Monday</td>
+
+                            <td><strong>6:00 AM</strong></td>
+
+                            <td>Back + Biceps</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td class="day">Tuesday</td>
+
+                            <td><strong>6:00 AM</strong></td>
+
+                            <td>Chest + Triceps</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td class="day">Wednesday</td>
+
+                            <td><strong>6:00 AM</strong></td>
+
+                            <td>Shoulders + Legs</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td class="day">Thursday</td>
+
+                            <td><strong>6:00 AM</strong></td>
+
+                            <td>Back + Abs</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td class="day">Friday</td>
+
+                            <td><strong>6:00 AM</strong></td>
+
+                            <td>Arms + Shoulder</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td class="day">Saturday</td>
+
+                            <td><strong>6:00 AM</strong></td>
+
+                            <td>Chest + Legs + Yoga</td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ================= GALLERY ================= -->
+
+<section class="gallery" id="gallery">
+
+    <h2>Workout Gallery</h2>
+
+    <div class="content">
+
+        <div class="box wow slideInLeft">
+            <img src="~/Images/vw1.jpeg" alt="Gallery" />
+        </div>
+
+        <div class="box wow slideInRight">
+            <img src="~/Images/vw4.jpeg" alt="Gallery" />
+        </div>
+
+        <div class="box wow slideInLeft">
+            <img src="~/Images/vw3.jpeg" alt="Gallery" />
+        </div>
+
+        <div class="box wow slideInRight">
+            <img src="~/Images/vw2.jpeg" alt="Gallery" />
+        </div>
+
+        <div class="box wow slideInLeft">
+            <img src="~/Images/gallery1.jpg" alt="Gallery" />
+        </div>
+
+        <div class="box wow slideInRight">
+            <img src="~/Images/gallery2.jpg" alt="Gallery" />
+        </div>
+
+        <div class="box wow slideInLeft">
+            <img src="~/Images/sa2.jpeg" alt="Gallery" />
+        </div>
+
+        <div class="box wow slideInRight">
+            <img src="~/Images/sa3.jpeg" alt="Gallery" />
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= PRICE ================= -->
+
+<section class="price-package" id="price">
+
+    <div class="container">
+
+        <h2>Choose Your Package</h2>
+
+        <p class="title-p">
+            Choose the package that best suits your fitness goals.
+        </p>
+
+        <div class="content">
+
+            <!-- Silver -->
+
+            <div class="box wow bounceInUp">
+
+                <div class="inner">
+
+                    <div class="price-tag">
+
+                        ₹1500 / 1 Month
+
+                    </div>
+
+                    <div class="img">
+
+                        <img src="~/Images/price1.jpeg" alt="Silver Package" />
+
+                    </div>
+
+                    <div class="text">
+
+                        <h3>Silver Package</h3>
+
+                        <p>Free WiFi</p>
+
+                        <p>Gym & Cardio</p>
+
+                        <p>No Time Restriction</p>
+
+                        <p>Locker Facility</p>
+
+                        <p>Gym Equipments</p>
+
+                        <a href="@Url.Action("Register","Account")"
+                           class="btn">
+                            Join Now
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Gold -->
+
+            <div class="box wow bounceInUp">
+
+                <div class="inner">
+
+                    <div class="price-tag">
+
+                        ₹5000 / 6 Months
+
+                    </div>
+
+                    <div class="img">
+
+                        <img src="~/Images/price2.jpeg" alt="Gold Package" />
+
+                    </div>
+
+                    <div class="text">
+
+                        <h3>Gold Package</h3>
+
+                        <p>Free WiFi</p>
+
+                        <p>Gym & Cardio</p>
+
+                        <p>Locker Facility</p>
+
+                        <p>Yoga & Zumba</p>
+
+                        <p>Personal Trainer</p>
+
+                        <a href="@Url.Action("Register","Account")"
+                           class="btn">
+                            Join Now
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Platinum -->
+
+            <div class="box wow bounceInUp">
+
+                <div class="inner">
+
+                    <div class="price-tag">
+
+                        ₹8000 / 12 MONTHS
+
+                    </div>
+
+                    <div class="img">
+
+                        <img src="~/Images/price5.jpg" alt="Platinum Package" />
+
+                    </div>
+
+                    <div class="text">
+
+                        <h3>Platinum Package</h3>
+
+                        <p>All Standard Features</p>
+
+                        <p>Personal Trainer</p>
+
+                        <p>Diet Plan</p>
+
+                        <p>Premium Locker</p>
+
+                        <p>Unlimited Access</p>
+
+                        <a href="@Url.Action("Register","Account")"
+                           class="btn">
+                            Join Now
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= CONTACT ================= -->
+
+<section class="contact" id="contact">
+
+    <div class="container">
+
+        <div class="content">
+
+            <div class="box form wow slideInLeft">
+
+                @using (Html.BeginForm("Contact", "Home", FormMethod.Post))
+                {
+                    <input type="text" name="Name" placeholder="Enter Name" />
+
+                    <input type="email" name="Email" placeholder="Enter Email" />
+
+                    <input type="text" name="Mobile" placeholder="Enter Mobile" />
+
+                    <textarea name="Message"
+                              placeholder="Enter Message"></textarea>
+
+                    <button type="submit">
+                        Send Message
+                    </button>
+                }
+
+            </div>
+
+            <div class="box text wow slideInRight">
+
+                <h2>Get Connected With Rajmudra Gym</h2>
+
+                <p class="title-p">
+
+                    Transform Yourself With Professional Trainers.
+
+                </p>
+
+                <div class="info">
+
+                    <ul>
+
+                        <li>
+
+                            <span class="fa fa-map-marker"></span>
+
+                            Dharashiv, Maharashtra
+
+                        </li>
+
+                        <li>
+
+                            <span class="fa fa-phone "></span>
+
+                            +91 9028447346
+
+                        </li>
+
+                        <li>
+
+                            <span class="fa fa-envelope"></span>
+
+                            prashant.veer@gmail.com
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+                <div class="social">
+
+                    <a href="https://www.facebook.com/share/1BjfpbfgGS/">
+                        <span class="fa fa-facebook"></span>
+                    </a>
+
+                    <a href="https://www.instagram.com/rajmudrafitnessclub?igsh=NW9kOHo0OHB0M2hp">
+                        <span class="fa fa-instagram"></span>
+                    </a>
+
+                    <a href="https://youtu.be/36RmiEF9iYo?si=J2vaPP3voc9MvBun">
+                        <span class="fa fa-youtube-play"></span>
+                    </a>
+
+                </div>
+
+                <div class="copy">
+
+                    Powered By
+                    VAISHNAVI.M &
+                    PRAJESH.S
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+@section Scripts{
+
+    <script src="~/Scripts/jquery-3.7.1.min.js"></script>
+
+    <script src="~/Scripts/wow.min.js"></script>
+
+    <script>
+
+$(function () {
+
+    $(".ham-burger, .nav ul li a").click(function () {
+
+        $(".nav").toggleClass("open");
+
+        $(".ham-burger").toggleClass("active");
+
+    });
+
+    $(".accordian-container").click(function () {
+
+        $(".accordian-container .body").slideUp();
+
+        $(".accordian-container").removeClass("active");
+
+        $(".body", this).slideDown();
+
+        $(this).addClass("active");
+
+    });
+
+    $(".nav ul li a,.go-down").click(function (e) {
+
+        if (this.hash !== "") {
+
+            e.preventDefault();
+
+            var hash = this.hash;
+
+            $("html,body").animate({
+
+                scrollTop: $(hash).offset().top
+
+            }, 800);
+
+        }
+
+    });
+
+    new WOW().init();
+
+});
+
+    </script>
+
+}

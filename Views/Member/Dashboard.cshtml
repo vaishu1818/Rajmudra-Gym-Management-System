@@ -1,0 +1,1577 @@
+﻿@model Rajmudra.Models.MemberDashboardViewModel
+
+@{
+    ViewBag.Title = "Member Dashboard";
+
+    string memberName = Model.Member != null
+        ? Model.Member.FullName
+        : "Member";
+
+    string planName = Model.Member != null &&
+                      !String.IsNullOrEmpty(Model.Member.PlanName)
+        ? Model.Member.PlanName
+        : "No Plan";
+
+    string membershipStatus =
+        Model.IsMembershipActive ? "ACTIVE" : "EXPIRED";
+
+    string statusClass =
+        Model.IsMembershipActive
+            ? "active-status"
+            : "expired-status";
+
+    string trainerName =
+        Model.Trainer != null
+            ? Model.Trainer.TrainerName
+            : "Not Assigned";
+
+    string trainerSpecialization =
+        Model.Trainer != null &&
+        !String.IsNullOrEmpty(Model.Trainer.Specialization)
+            ? Model.Trainer.Specialization
+            : "Not Available";
+}
+
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width,
+                   initial-scale=1.0,
+                   maximum-scale=1.0,
+                   user-scalable=no" />
+
+    <title>Rajmudra Gym - Member Dashboard</title>
+
+
+    <!-- Google Fonts -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap"
+          rel="stylesheet">
+
+
+    <!-- Material Icons -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&display=swap"
+          rel="stylesheet">
+
+
+    <!-- Tailwind -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+
+    <!-- Chart.js -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+    <script>
+
+        tailwind.config = {
+
+            darkMode: "class",
+
+            theme: {
+
+                extend: {
+
+                    colors: {
+
+                        surface: "#0b1326",
+
+                        "surface-container":
+                            "#171f33",
+
+                        "surface-container-high":
+                            "#222a3d",
+
+                        "surface-container-low":
+                            "#131b2e",
+
+                        "surface-container-lowest":
+                            "#060e20",
+
+                        "surface-bright":
+                            "#31394d",
+
+                        primary:
+                            "#ffffff",
+
+                        "primary-container":
+                            "#c3f400",
+
+                        secondary:
+                            "#4edea3",
+
+                        "on-surface":
+                            "#dae2fd",
+
+                        "on-surface-variant":
+                            "#c4c9ac",
+
+                        error:
+                            "#ff6b6b"
+                    }
+
+                }
+
+            }
+
+        }
+
+    </script>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #0b1326;
+            color: #dae2fd;
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+        .glass {
+            background: rgba(23, 31, 51, 0.85);
+            backdrop-filter: blur(15px);
+        }
+
+        .card {
+            background: #171f33;
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.20);
+        }
+
+        .label {
+            color: #c4c9ac;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+        }
+
+        .value {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .lime {
+            color: #c3f400;
+        }
+
+        .green {
+            color: #4edea3;
+        }
+
+        .active-status {
+            background: rgba(195,244,0,0.15);
+            color: #c3f400;
+        }
+
+        .expired-status {
+            background: rgba(255,107,107,0.15);
+            color: #ff6b6b;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: #060e20;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #c3f400;
+            border-radius: 20px;
+            transition: width 1s ease;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+            .info-row:last-child {
+                border-bottom: none;
+            }
+
+        .stat-card {
+            background: #131b2e;
+            border-radius: 14px;
+            padding: 15px;
+        }
+
+        .icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(195,244,0,0.12);
+            color: #c3f400;
+        }
+
+        .diet-item {
+            background: #131b2e;
+            border-radius: 14px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+
+        .bottom-space {
+            padding-bottom: 110px;
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- ========================================= -->
+    <!-- HEADER -->
+    <!-- ========================================= -->
+
+    <header class="fixed top-0 left-0 right-0 z-50 glass border-b border-white/5">
+
+        <div class="h-16 px-5 flex items-center justify-between">
+
+            <div class="flex items-center gap-3">
+
+                <div class="w-10 h-10 rounded-xl
+                            bg-[#c3f400]
+                            text-[#283500]
+                            flex items-center justify-center">
+
+                    <span class="material-symbols-outlined">
+                        fitness_center
+                    </span>
+
+                </div>
+
+                <div>
+
+                    <div class="text-white font-extrabold tracking-tight">
+                        RAJMUDRA
+                    </div>
+
+                    <div class="text-[#c4c9ac] text-[10px] uppercase tracking-widest">
+                        Member Portal
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="flex items-center gap-3">
+
+                <div class="hidden sm:flex items-center gap-2
+                            px-3 py-1.5
+                            rounded-full
+                            bg-[#222a3d]">
+
+                    <span class="w-2 h-2 rounded-full
+                                 bg-[#c3f400]
+                                 animate-pulse"></span>
+
+                    <span class="text-xs text-[#c3f400]">
+                        @membershipStatus
+                    </span>
+
+                </div>
+
+                <div class="w-9 h-9 rounded-full
+                            bg-[#222a3d]
+                            flex items-center justify-center">
+
+                    <span class="material-symbols-outlined text-[20px]">
+                        person
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ========================================= -->
+    <!-- MAIN -->
+    <!-- ========================================= -->
+
+    <main class="pt-20 px-4 sm:px-6 max-w-6xl mx-auto bottom-space">
+
+
+        <!-- ========================================= -->
+        <!-- WELCOME -->
+        <!-- ========================================= -->
+
+        <section class="mb-5">
+
+            <div class="label mb-1">
+                MEMBER DASHBOARD
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-white">
+
+                Welcome,
+                <span class="lime">
+                    @memberName
+                </span>
+
+            </h1>
+
+            <p class="text-sm text-[#c4c9ac] mt-1">
+                Here is your complete gym progress and membership overview.
+            </p>
+
+        </section>
+
+
+
+        <!-- ========================================= -->
+        <!-- MEMBERSHIP CARD -->
+        <!-- ========================================= -->
+
+        <section class="card mb-5">
+
+            <div class="flex items-start justify-between gap-3">
+
+                <div>
+
+                    <div class="label">
+                        MEMBERSHIP
+                    </div>
+
+                    <h2 class="text-2xl font-extrabold text-white mt-1">
+                        @planName
+                    </h2>
+
+                    <div class="text-sm text-[#c4c9ac] mt-1">
+
+                        @if (Model.Member.PlanMonths.HasValue)
+                        {
+                            <span>
+                                @Model.Member.PlanMonths Month Plan
+                            </span>
+                        }
+
+                    </div>
+
+                </div>
+
+
+                <div class="@statusClass
+                            px-3 py-1.5
+                            rounded-full
+                            text-xs
+                            font-bold">
+
+                    @membershipStatus
+
+                </div>
+
+            </div>
+
+
+            <!-- Membership progress -->
+
+            <div class="mt-6">
+
+                <div class="flex justify-between mb-2">
+
+                    <span class="text-xs text-[#c4c9ac]">
+                        Membership Progress
+                    </span>
+
+                    <span class="text-xs lime font-bold">
+
+                        @if (Model.DaysRemaining > 0)
+                        {
+                            @Model.DaysRemaining
+                            <span>days remaining</span>
+                        }
+                        else
+                        {
+                            <span>Expired</span>
+                        }
+
+                    </span>
+
+                </div>
+
+
+                <div class="progress-track">
+
+                    @{
+                        double membershipProgress = 0;
+
+                        if (Model.Member.StartDate.HasValue &&
+                            Model.Member.ExpiryDate.HasValue)
+                        {
+                            double totalDays =
+                                (Model.Member.ExpiryDate.Value -
+                                 Model.Member.StartDate.Value).TotalDays;
+
+                            double usedDays =
+                                (DateTime.Today -
+                                 Model.Member.StartDate.Value).TotalDays;
+
+                            if (totalDays > 0)
+                            {
+                                membershipProgress =
+                                    (usedDays / totalDays) * 100;
+                            }
+
+                            if (membershipProgress < 0)
+                            {
+                                membershipProgress = 0;
+                            }
+
+                            if (membershipProgress > 100)
+                            {
+                                membershipProgress = 100;
+                            }
+                        }
+                    }
+
+                    <div class="progress-bar"
+                         style="width:@membershipProgress%"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Dates -->
+
+            <div class="grid grid-cols-2 gap-3 mt-5">
+
+                <div class="stat-card">
+
+                    <div class="label">
+                        Joined
+                    </div>
+
+                    <div class="text-white font-bold mt-1">
+
+                        @(Model.Member.StartDate.HasValue
+                            ? Model.Member.StartDate.Value.ToString("dd MMM yyyy")
+                            : "Not Available")
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="label">
+                        Expiry
+                    </div>
+
+                    <div class="text-white font-bold mt-1">
+
+                        @(Model.Member.ExpiryDate.HasValue
+                            ? Model.Member.ExpiryDate.Value.ToString("dd MMM yyyy")
+                            : "Not Available")
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ========================================= -->
+        <!-- TRAINER -->
+        <!-- ========================================= -->
+
+        <section class="card mb-5">
+
+            <div class="flex items-center gap-3 mb-4">
+
+                <div class="icon-box">
+
+                    <span class="material-symbols-outlined">
+                        sports_gymnastics
+                    </span>
+
+                </div>
+
+                <div>
+
+                    <div class="label">
+                        MY TRAINER
+                    </div>
+
+                    <h2 class="text-lg font-bold text-white">
+                        Trainer Information
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            @if (Model.Trainer != null)
+            {
+
+                <div class="bg-[#131b2e] rounded-xl p-4">
+
+                    <div class="flex items-center gap-4">
+
+                        <div class="w-14 h-14 rounded-full
+                                    bg-[#222a3d]
+                                    flex items-center justify-center">
+
+                            <span class="material-symbols-outlined text-3xl lime">
+                                person
+                            </span>
+
+                        </div>
+
+                        <div>
+
+                            <h3 class="text-white text-lg font-bold">
+                                @Model.Trainer.TrainerName
+                            </h3>
+
+                            <p class="text-sm green">
+                                @trainerSpecialization
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="mt-4">
+
+                        <div class="info-row">
+
+                            <span class="text-sm text-[#c4c9ac]">
+                                Experience
+                            </span>
+
+                            <span class="value">
+
+                                @(Model.Trainer.Experience.HasValue
+                                    ? Model.Trainer.Experience + " Years"
+                                    : "Not Available")
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="info-row">
+
+                            <span class="text-sm text-[#c4c9ac]">
+                                Phone
+                            </span>
+
+                            <span class="value">
+                                @Model.Trainer.Phone
+                            </span>
+
+                        </div>
+
+
+                        <div class="info-row">
+
+                            <span class="text-sm text-[#c4c9ac]">
+                                Email
+                            </span>
+
+                            <span class="value text-xs sm:text-sm">
+                                @Model.Trainer.Email
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            }
+            else
+            {
+
+                <div class="bg-[#131b2e]
+                            rounded-xl
+                            p-6
+                            text-center">
+
+                    <span class="material-symbols-outlined
+                                 text-4xl
+                                 text-[#c4c9ac]">
+
+                        person_off
+
+                    </span>
+
+                    <p class="text-white font-bold mt-2">
+                        No Trainer Assigned
+                    </p>
+
+                    <p class="text-sm text-[#c4c9ac]">
+                        Please contact gym administration.
+                    </p>
+
+                </div>
+
+            }
+
+        </section>
+
+
+
+        <!-- ========================================= -->
+        <!-- ATTENDANCE OVERVIEW -->
+        <!-- ========================================= -->
+
+        <section class="card mb-5">
+
+            <div class="flex items-center justify-between mb-5">
+
+                <div class="flex items-center gap-3">
+
+                    <div class="icon-box">
+
+                        <span class="material-symbols-outlined">
+                            monitoring
+                        </span>
+
+                    </div>
+
+                    <div>
+
+                        <div class="label">
+                            YOUR PROGRESS
+                        </div>
+
+                        <h2 class="text-lg font-bold text-white">
+                            Attendance Overview
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="text-right">
+
+                    <div class="text-3xl font-extrabold lime">
+
+                        @Model.AttendancePercentage%
+
+                    </div>
+
+                    <div class="text-[11px] text-[#c4c9ac]">
+                        Overall
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Attendance Statistics -->
+
+            <div class="grid grid-cols-3 gap-2 mb-6">
+
+                <div class="stat-card text-center">
+
+                    <div class="text-2xl font-extrabold text-white">
+                        @Model.TotalAttendance
+                    </div>
+
+                    <div class="label mt-1">
+                        Total
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card text-center">
+
+                    <div class="text-2xl font-extrabold green">
+                        @Model.PresentDays
+                    </div>
+
+                    <div class="label mt-1">
+                        Present
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card text-center">
+
+                    <div class="text-2xl font-extrabold text-[#ff6b6b]">
+                        @Model.AbsentDays
+                    </div>
+
+                    <div class="label mt-1">
+                        Absent
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Attendance Progress Bar -->
+
+            <div class="mb-6">
+
+                <div class="flex justify-between mb-2">
+
+                    <span class="text-xs text-[#c4c9ac]">
+                        Attendance Rate
+                    </span>
+
+                    <span class="text-xs lime font-bold">
+                        @Model.AttendancePercentage%
+                    </span>
+
+                </div>
+
+
+                <div class="progress-track">
+
+                    <div class="progress-bar"
+                         style="width:@Model.AttendancePercentage%"></div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ========================================= -->
+            <!-- ATTENDANCE CHART -->
+            <!-- ========================================= -->
+
+            <div class="bg-[#131b2e]
+                        rounded-xl
+                        p-4">
+
+                <div class="flex items-center justify-between mb-4">
+
+                    <div>
+
+                        <div class="label">
+                            ATTENDANCE FLOW
+                        </div>
+
+                        <div class="text-white font-bold">
+                            Recent Attendance Progress
+                        </div>
+
+                    </div>
+
+                    <span class="material-symbols-outlined lime">
+                        show_chart
+                    </span>
+
+                </div>
+
+
+                @if (Model.AttendanceDates != null &&
+                     Model.AttendanceDates.Count > 0)
+                {
+
+                    <div style="height:280px;">
+
+                        <canvas id="attendanceChart"></canvas>
+
+                    </div>
+
+                }
+                else
+                {
+
+                    <div class="text-center py-10">
+
+                        <span class="material-symbols-outlined
+                                     text-4xl
+                                     text-[#c4c9ac]">
+
+                            bar_chart
+
+                        </span>
+
+                        <p class="text-white font-bold mt-2">
+                            No Attendance Data
+                        </p>
+
+                        <p class="text-sm text-[#c4c9ac]">
+                            Your attendance graph will appear here.
+                        </p>
+
+                    </div>
+
+                }
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ========================================= -->
+        <!-- DIET PLAN -->
+        <!-- ========================================= -->
+
+        <section class="card mb-5">
+
+            <div class="flex items-center gap-3 mb-5">
+
+                <div class="icon-box">
+
+                    <span class="material-symbols-outlined">
+                        restaurant
+                    </span>
+
+                </div>
+
+                <div>
+
+                    <div class="label">
+                        TRAINER GUIDED
+                    </div>
+
+                    <h2 class="text-lg font-bold text-white">
+                        My Diet Plan
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            @if (Model.DietPlan != null)
+            {
+
+                <!-- Goal -->
+
+                <div class="bg-[#131b2e]
+                            rounded-xl
+                            p-4
+                            mb-4">
+
+                    <div class="label">
+                        FITNESS GOAL
+                    </div>
+
+                    <div class="text-white font-bold text-lg mt-1">
+                        @Model.DietPlan.Goal
+                    </div>
+
+                </div>
+
+
+                <!-- Breakfast -->
+
+                <div class="diet-item">
+
+                    <div class="flex items-center gap-3">
+
+                        <span class="material-symbols-outlined lime">
+                            free_breakfast
+                        </span>
+
+                        <div>
+
+                            <div class="label">
+                                BREAKFAST
+                            </div>
+
+                            <div class="text-white mt-1">
+                                @Model.DietPlan.Breakfast
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Lunch -->
+
+                <div class="diet-item">
+
+                    <div class="flex items-center gap-3">
+
+                        <span class="material-symbols-outlined green">
+                            lunch_dining
+                        </span>
+
+                        <div>
+
+                            <div class="label">
+                                LUNCH
+                            </div>
+
+                            <div class="text-white mt-1">
+                                @Model.DietPlan.Lunch
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Evening Snack -->
+
+                <div class="diet-item">
+
+                    <div class="flex items-center gap-3">
+
+                        <span class="material-symbols-outlined lime">
+                            local_cafe
+                        </span>
+
+                        <div>
+
+                            <div class="label">
+                                EVENING SNACK
+                            </div>
+
+                            <div class="text-white mt-1">
+                                @Model.DietPlan.EveningSnack
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Dinner -->
+
+                <div class="diet-item">
+
+                    <div class="flex items-center gap-3">
+
+                        <span class="material-symbols-outlined green">
+                            dinner_dining
+                        </span>
+
+                        <div>
+
+                            <div class="label">
+                                DINNER
+                            </div>
+
+                            <div class="text-white mt-1">
+                                @Model.DietPlan.Dinner
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Instructions -->
+
+                <div class="bg-[#222a3d]
+                            rounded-xl
+                            p-4
+                            mt-4">
+
+                    <div class="flex items-center gap-2 mb-2">
+
+                        <span class="material-symbols-outlined lime">
+                            info
+                        </span>
+
+                        <span class="label">
+                            TRAINER INSTRUCTIONS
+                        </span>
+
+                    </div>
+
+                    <p class="text-sm text-[#dae2fd] leading-6">
+                        @Model.DietPlan.Instructions
+                    </p>
+
+                </div>
+
+            }
+            else
+            {
+
+                <div class="bg-[#131b2e]
+                            rounded-xl
+                            p-6
+                            text-center">
+
+                    <span class="material-symbols-outlined
+                                 text-4xl
+                                 text-[#c4c9ac]">
+
+                        restaurant_menu
+
+                    </span>
+
+                    <p class="text-white font-bold mt-2">
+                        No Diet Plan Available
+                    </p>
+
+                    <p class="text-sm text-[#c4c9ac]">
+                        Your trainer has not created a diet plan yet.
+                    </p>
+
+                </div>
+
+            }
+
+        </section>
+
+
+
+        <!-- ========================================= -->
+        <!-- MY PROFILE -->
+        <!-- ========================================= -->
+
+        <section class="card mb-5">
+
+            <div class="flex items-center gap-3 mb-5">
+
+                <div class="icon-box">
+
+                    <span class="material-symbols-outlined">
+                        account_circle
+                    </span>
+
+                </div>
+
+                <div>
+
+                    <div class="label">
+                        PERSONAL INFORMATION
+                    </div>
+
+                    <h2 class="text-lg font-bold text-white">
+                        My Profile
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span class="text-sm text-[#c4c9ac]">
+                    Full Name
+                </span>
+
+                <span class="value">
+                    @Model.Member.FullName
+                </span>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span class="text-sm text-[#c4c9ac]">
+                    Member ID
+                </span>
+
+                <span class="value lime">
+                    #@Model.Member.MemberId
+                </span>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span class="text-sm text-[#c4c9ac]">
+                    Gender
+                </span>
+
+                <span class="value">
+                    @Model.Member.Gender
+                </span>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span class="text-sm text-[#c4c9ac]">
+                    Date of Birth
+                </span>
+
+                <span class="value">
+
+                    @(Model.Member.DateOfBirth.HasValue
+                        ? Model.Member.DateOfBirth.Value.ToString("dd MMM yyyy")
+                        : "Not Available")
+
+                </span>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span class="text-sm text-[#c4c9ac]">
+                    Phone
+                </span>
+
+                <span class="value">
+                    @Model.Member.Phone
+                </span>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span class="text-sm text-[#c4c9ac]">
+                    Email
+                </span>
+
+                <span class="value text-xs sm:text-sm">
+                    @Model.Member.Email
+                </span>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span class="text-sm text-[#c4c9ac]">
+                    Address
+                </span>
+
+                <span class="value text-right max-w-[60%]">
+                    @Model.Member.Address
+                </span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ========================================= -->
+        <!-- QUICK SUMMARY -->
+        <!-- ========================================= -->
+
+        <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+
+
+            <div class="stat-card">
+
+                <span class="material-symbols-outlined lime">
+                    fitness_center
+                </span>
+
+                <div class="text-xl font-extrabold text-white mt-2">
+                    @planName
+                </div>
+
+                <div class="label mt-1">
+                    Plan
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span class="material-symbols-outlined green">
+                    calendar_month
+                </span>
+
+                <div class="text-xl font-extrabold text-white mt-2">
+                    @Model.DaysRemaining
+                </div>
+
+                <div class="label mt-1">
+                    Days Left
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span class="material-symbols-outlined lime">
+                    event_available
+                </span>
+
+                <div class="text-xl font-extrabold text-white mt-2">
+                    @Model.PresentDays
+                </div>
+
+                <div class="label mt-1">
+                    Present
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span class="material-symbols-outlined green">
+                    monitoring
+                </span>
+
+                <div class="text-xl font-extrabold text-white mt-2">
+                    @Model.AttendancePercentage%
+                </div>
+
+                <div class="label mt-1">
+                    Attendance
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- ========================================= -->
+    <!-- BOTTOM NAVIGATION -->
+    <!-- ========================================= -->
+
+    <nav class="fixed bottom-0 left-0 right-0 z-50
+                bg-[#0b1326]/95
+                backdrop-blur-xl
+                border-t border-white/5">
+
+        <div class="max-w-2xl mx-auto
+                    h-20
+                    flex
+                    justify-around
+                    items-center">
+
+
+            <a href="@Url.Action("Dashboard", "Member")"
+               class="flex flex-col items-center
+                      justify-center
+                      gap-1
+                      text-[#c3f400]">
+
+                <span class="material-symbols-outlined">
+                    dashboard
+                </span>
+
+                <span class="text-[10px] font-semibold">
+                    Dashboard
+                </span>
+
+            </a>
+
+
+            <a href="#attendance"
+               onclick="scrollToAttendance()"
+               class="flex flex-col items-center
+                      justify-center
+                      gap-1
+                      text-[#c4c9ac]">
+
+                <span class="material-symbols-outlined">
+                    monitoring
+                </span>
+
+                <span class="text-[10px] font-semibold">
+                    Progress
+                </span>
+
+            </a>
+
+
+            <a href="#diet"
+               onclick="scrollToDiet()"
+               class="flex flex-col items-center
+                      justify-center
+                      gap-1
+                      text-[#c4c9ac]">
+
+                <span class="material-symbols-outlined">
+                    restaurant
+                </span>
+
+                <span class="text-[10px] font-semibold">
+                    Diet
+                </span>
+
+            </a>
+
+
+            <a href="@Url.Action("Index", "Home")"
+               class="flex flex-col items-center
+                      justify-center
+                      gap-1
+                      text-[#c4c9ac]">
+
+                <span class="material-symbols-outlined">
+                    logout
+                </span>
+
+                <span class="text-[10px] font-semibold">
+                    Logout
+                </span>
+
+            </a>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- ========================================= -->
+    <!-- ATTENDANCE CHART JAVASCRIPT -->
+    <!-- ========================================= -->
+
+    <script>
+
+        const attendanceLabels = @Html.Raw(
+            Newtonsoft.Json.JsonConvert.SerializeObject(
+                Model.AttendanceDates
+            )
+        );
+
+        const attendanceValues = @Html.Raw(
+            Newtonsoft.Json.JsonConvert.SerializeObject(
+                Model.AttendanceValues
+            )
+        );
+
+
+        const chartCanvas =
+            document.getElementById("attendanceChart");
+
+
+        if (chartCanvas &&
+            attendanceLabels.length > 0) {
+
+            new Chart(chartCanvas, {
+
+                type: "line",
+
+                data: {
+
+                    labels: attendanceLabels,
+
+                    datasets: [{
+
+                        label: "Attendance",
+
+                        data: attendanceValues,
+
+                        borderColor: "#c3f400",
+
+                        backgroundColor:
+                            "rgba(195,244,0,0.10)",
+
+                        borderWidth: 3,
+
+                        pointBackgroundColor:
+                            "#c3f400",
+
+                        pointBorderColor:
+                            "#c3f400",
+
+                        pointRadius: 5,
+
+                        pointHoverRadius: 7,
+
+                        fill: true,
+
+                        tension: 0.35
+
+                    }]
+
+                },
+
+
+                options: {
+
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+                    plugins: {
+
+                        legend: {
+
+                            display: false
+
+                        },
+
+                        tooltip: {
+
+                            callbacks: {
+
+                                label: function(context) {
+
+                                    if (context.raw === 1) {
+
+                                        return " Present";
+
+                                    }
+
+                                    return " Absent";
+
+                                }
+
+                            }
+
+                        }
+
+                    },
+
+
+                    scales: {
+
+                        y: {
+
+                            min: 0,
+
+                            max: 1,
+
+                            ticks: {
+
+                                stepSize: 1,
+
+                                color: "#c4c9ac",
+
+                                callback: function(value) {
+
+                                    return value === 1
+                                        ? "Present"
+                                        : "Absent";
+
+                                }
+
+                            },
+
+                            grid: {
+
+                                color:
+                                    "rgba(255,255,255,0.05)"
+
+                            }
+
+                        },
+
+
+                        x: {
+
+                            ticks: {
+
+                                color: "#c4c9ac"
+
+                            },
+
+                            grid: {
+
+                                color:
+                                    "rgba(255,255,255,0.03)"
+
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            });
+
+        }
+
+
+
+        function scrollToAttendance() {
+
+            const cards =
+                document.querySelectorAll(".card");
+
+            if (cards.length >= 3) {
+
+                cards[2].scrollIntoView({
+                    behavior: "smooth"
+                });
+
+            }
+
+        }
+
+
+        function scrollToDiet() {
+
+            const cards =
+                document.querySelectorAll(".card");
+
+            if (cards.length >= 4) {
+
+                cards[3].scrollIntoView({
+                    behavior: "smooth"
+                });
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

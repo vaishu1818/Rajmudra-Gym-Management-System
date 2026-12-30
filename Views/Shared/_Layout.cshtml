@@ -1,0 +1,42 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>@ViewBag.Title | RAJMUDRA GYM</title>
+
+    <link href="~/Content/style.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/Animate.css" rel="stylesheet" />
+    <link href="~/Content/font-awesome.min.css" rel="stylesheet" />
+
+</head>
+
+<body>
+
+
+
+    <div>
+
+        @RenderBody()
+
+    </div>
+
+    @RenderSection("Scripts", required: false)
+
+    <script src="~/Scripts/jquery-3.7.1.min.js"></script>
+    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+    <script src="~/Content/Msg.js"></script>
+    <script src="~/Content/Conregister.js"></script>
+    <script src="~/Scripts/wow.min.js"></script>
+  
+    <script>
+        new WOW().init();
+    </script>
+
+</body>
+</html>
